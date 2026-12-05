@@ -70,4 +70,4 @@ Transactions cover **1 Jan 2023 – 30 Apr 2026**. Transactions come from 3,983 
 | `Year`, `Month`, `Month number` | Calendar Table columns | Year, 3-letter month name, month number (used to sort months) |
 | `Customer Name` | `customers` column | First name + space + second name |
 
-All DAX measures are in [`../measures.dax`](../measures.dax).
+All DAX measures are in [`/measures.dax`](/measures.dax).
