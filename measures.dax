@@ -1,0 +1,73 @@
+// ============================================
+// Finance Analytics Dashboard — DAX Measures
+// ============================================
+
+// ---- Core KPIs ----
+Total Amount = SUM(finance_transactions[amount])
+
+Total Fees = SUM(finance_transactions[fee_amount])
+
+Total Tax = SUM(finance_transactions[tax_amount])
+
+Total Transactions = COUNT(finance_transactions[transaction_id])
+
+Avg Transaction Value = DIVIDE(finance_transactions[Total Amount], finance_transactions[Total Transactions])
+
+// ---- Prior Year Comparisons ----
+PY Amount = CALCULATE([Total Amount], SAMEPERIODLASTYEAR('Calendar Table'[Date]))
+
+PY AvgTransactionValue = CALCULATE([Avg Transaction Value], SAMEPERIODLASTYEAR('Calendar Table'[Date]))
+
+PY Fees = CALCULATE([Total Fees], SAMEPERIODLASTYEAR('Calendar Table'[Date]))
+
+PY Tax = CALCULATE([Total Tax], SAMEPERIODLASTYEAR('Calendar Table'[Date]))
+
+PY Transaction = CALCULATE([Total Transactions], SAMEPERIODLASTYEAR('Calendar Table'[Date]))
+
+// ---- Year-over-Year % Change ----
+YoY % Amount =
+VAR Curr = [Total Amount]
+VAR Prev = [PY Amount]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( Curr - Prev, Prev ) )
+
+YoY % AvgTransactionValue =
+VAR Curr = [Avg Transaction Value]
+VAR Prev = [PY AvgTransactionValue]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( Curr - Prev, Prev ) )
+
+YoY % Fees =
+VAR Curr = [Total Fees]
+VAR Prev = [PY Fees]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( Curr - Prev, Prev ) )
+
+YoY % Tax =
+VAR Curr = [Total Tax]
+VAR Prev = [PY Tax]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( Curr - Prev, Prev ) )
+
+YoY % Transaction =
+VAR Curr = [Total Transactions]
+VAR Prev = [PY Transaction]
+RETURN
+    IF ( ISBLANK ( Prev ), BLANK (), DIVIDE ( Curr - Prev, Prev ) )
+
+// ---- Dynamic Measure Selector (field parameter) ----
+Dynamic Measure = {
+    ("Total Amount", NAMEOF('finance_transactions'[Total Amount]), 0),
+    ("Total Fees", NAMEOF('finance_transactions'[Total Fees]), 1),
+    ("Total Tax", NAMEOF('finance_transactions'[Total Tax]), 2),
+    ("Total Transactions", NAMEOF('finance_transactions'[Total Transactions]), 3)
+}
+
+// ---- Calendar Table ----
+Calendar Table = CALENDAR(MIN(finance_transactions[transaction_date]), MAX(finance_transactions[transaction_date]))
+
+Month = FORMAT('Calendar Table'[Date], "mmm")
+
+Month number = MONTH('Calendar Table'[Date])
+
+Year = YEAR('Calendar Table'[Date])
