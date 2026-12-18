@@ -127,14 +127,11 @@ RETURN
 ### Design
 Custom 1800 × 950 canvas, left navigation panel, a logo and a custom icon for each KPI card (see `assets/`), multi-row KPI cards with YoY reference labels, a single-select Year slicer, ₹ formatting, and a drill-through detail page with CSV export.
 
-### Assumptions to note
-- Only 9 amounts were negative and 24 fees were null, so neither choice changes the totals materially. Negative amounts were converted with absolute value, and null fees were filled with the average. In a real project I would confirm both with the business first, since a negative amount could be a refund or reversal.
-
-## 7. Skills Demonstrated
+## 6. Skills Demonstrated
 
 Power BI · Power Query data cleaning · DAX measures (time intelligence) · Data modelling · Calendar table · KPI design · Dynamic measure switching · Drill-through reports · Business storytelling
 
-## 8. Files
+## 7. Files
 
 - `Finance_Analytics.pbix` – Power BI report
 - `docs/data_dictionary.md` – every column of both tables, data quality issues and how they were handled
