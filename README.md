@@ -80,15 +80,7 @@ This project delivers a two-page interactive Power BI report that answers these 
 7. **Balanced gender split.** Women account for 51.1% of value in 2023, rising to 52.8% in 2025.
 8. **Fees and tax are growing faster than value in 2026.** Fees are up about 7.2% and tax about 7.1% while amount is down 1.2%. This is worth investigating by transaction type and segment.
 
-## 5. Recommendations
-
-- Investigate the causes of failed and pending transactions, the largest recoverable value.
-- Protect Loan EMI and Transfer flows, since the business depends on them.
-- Grow Premium and SME customers and expand in smaller states.
-- Plan campaigns and support for the low months.
-- Break down the 2026 fee and tax increase before drawing conclusions.
-
-## 6. How It Was Built
+## 5. How It Was Built
 
 ### Data
 - **Two tables:** `Finance Transactions` (fact) and `Customers` (dimension), based on a scaled-down sample of a fictional bank.
